@@ -17,28 +17,24 @@ public class UserService {
         this.userRepository = userRepository;
     }
 
-    // Lister tous les users
     public List<UserDTO> getAllUsers() {
         return userRepository.findAll().stream()
                 .map(this::convertToDTO)
                 .toList();
     }
 
-    // Récupérer un user par ID
     public UserDTO getUserById(Long id) {
         return userRepository.findById(id)
                 .map(this::convertToDTO)
                 .orElse(null);
     }
 
-    // Créer un user
     public User createUser(User user) {
         user.setCreatedAt(LocalDateTime.now());
         user.setUpdatedAt(LocalDateTime.now());
         return userRepository.save(user);
     }
 
-    // Mettre à jour un user
     public User updateUser(Long id, User userDetails) {
         return userRepository.findById(id).map(user -> {
             user.setFirstname(userDetails.getFirstname());
@@ -49,12 +45,10 @@ public class UserService {
         }).orElse(null);
     }
 
-    // Supprimer un user
     public void deleteUser(Long id) {
         userRepository.findById(id).ifPresent(userRepository::delete);
     }
 
-    // Conversion User → UserDTO
     private UserDTO convertToDTO(User user) {
         UserDTO dto = new UserDTO();
         dto.setId(user.getId());

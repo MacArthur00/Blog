@@ -24,9 +24,10 @@ public class Category {
     @JoinColumn(name = "id_user", referencedColumnName = "id", insertable = false, updatable = false)
     private User user;
 
-    // Relation OneToMany avec Post
     @OneToMany(mappedBy = "category")
     private List<Post> posts;
+
+
 
     // Getters / Setters
 

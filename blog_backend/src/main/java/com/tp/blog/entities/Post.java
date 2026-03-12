@@ -36,6 +36,10 @@ public class Post {
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
 
+
+
+
+
     // Getters et Setters
 
     public Long getId() { return id; }

@@ -20,7 +20,6 @@ public class User {
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
 
-    // Relations
     @OneToMany(mappedBy = "user")
     private List<Post> posts;
 
@@ -29,6 +28,9 @@ public class User {
 
     @OneToMany(mappedBy = "user")
     private List<Tag> tags;
+
+
+
 
     // Getters et Setters
     public Long getId() { return id; }

@@ -18,28 +18,24 @@ public class PostService {
         this.postRepository = postRepository;
     }
 
-    // Lister tous les posts
     public List<PostDTO> getAllPosts() {
         return postRepository.findAllWithUser().stream()
                 .map(this::convertToDTO)
                 .toList();
     }
 
-    // Récupérer un post par ID
     public PostDTO getPostById(Long id) {
         return postRepository.findByIdWithUser(id)
                 .map(this::convertToDTO)
                 .orElse(null);
     }
 
-    // Créer un post
     public Post createPost(Post post) {
         post.setCreatedAt(LocalDateTime.now());
         post.setUpdatedAt(LocalDateTime.now());
         return postRepository.save(post);
     }
 
-    // Mettre à jour un post
     public Post updatePost(Long id, Post postDetails) {
         return postRepository.findById(id).map(post -> {
             post.setTitle(postDetails.getTitle());
@@ -52,12 +48,10 @@ public class PostService {
         }).orElse(null);
     }
 
-    // Supprimer un post
     public void deletePost(Long id) {
         postRepository.findById(id).ifPresent(postRepository::delete);
     }
 
-    // Conversion Post → PostDTO
     private PostDTO convertToDTO(Post post) {
         PostDTO dto = new PostDTO();
         dto.setId(post.getId());

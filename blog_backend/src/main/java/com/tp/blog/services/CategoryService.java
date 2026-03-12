@@ -17,28 +17,24 @@ public class CategoryService {
         this.categoryRepository = categoryRepository;
     }
 
-    // Lister toutes les catégories
     public List<CategoryDTO> getAllCategories() {
         return categoryRepository.findAll().stream()
                 .map(this::convertToDTO)
                 .toList();
     }
 
-    // Récupérer une catégorie par ID
     public CategoryDTO getCategoryById(Long id) {
         return categoryRepository.findById(id)
                 .map(this::convertToDTO)
                 .orElse(null);
     }
 
-    // Créer une catégorie
     public Category createCategory(Category category) {
         category.setCreatedAt(LocalDateTime.now());
         category.setUpdatedAt(LocalDateTime.now());
         return categoryRepository.save(category);
     }
 
-    // Mettre à jour une catégorie
     public Category updateCategory(Long id, Category categoryDetails) {
         return categoryRepository.findById(id).map(category -> {
             category.setName(categoryDetails.getName());
@@ -47,12 +43,10 @@ public class CategoryService {
         }).orElse(null);
     }
 
-    // Supprimer une catégorie
     public void deleteCategory(Long id) {
         categoryRepository.findById(id).ifPresent(categoryRepository::delete);
     }
 
-    // Conversion Category → CategoryDTO
     private CategoryDTO convertToDTO(Category category) {
         CategoryDTO dto = new CategoryDTO();
         dto.setId(category.getId());

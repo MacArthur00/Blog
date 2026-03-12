@@ -27,6 +27,11 @@ public class Tag {
     @ManyToMany(mappedBy = "tags")
     private List<Post> posts;
 
+
+
+
+
+
     // Getters / Setters
     public Long getUserId() { return userId; }
     public void setUserId(Long userId) { this.userId = userId; }
