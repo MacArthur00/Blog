@@ -1,0 +1,59 @@
+.article-header {
+  margin: 24px 0;
+
+  h2 {
+    font-size: 2rem;
+    font-weight: 600;
+    color: var(--primary-color);
+    margin-bottom: 12px;
+  }
+
+  p {
+    font-size: 16px;
+    color: var(--text-light);
+    line-height: 1.6;
+    text-align: start;
+  }
+}
+
+.articles-listing {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+
+.articles-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+  align-items: stretch;
+  gap: 2rem;
+  margin-bottom: 60px;
+}
+
+@media (max-width: 768px) {
+  .articles-listing {
+    padding: 20px 16px;
+  }
+
+  .page-title {
+    font-size: 36px;
+    margin-bottom: 32px;
+  }
+
+  .articles-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    margin-bottom: 40px;
+  }
+
+  .pagination {
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+
+  .pagination-btn {
+    padding: 10px 12px;
+    font-size: 13px;
+    min-width: 40px;
+  }
+}

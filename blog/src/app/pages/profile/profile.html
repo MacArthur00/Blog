@@ -1,0 +1,104 @@
+<div class="profile-container">
+  <div class="profile-card">
+    <div class="profile-header">
+      <button class="back-button" (click)="goBack()">
+        <ng-icon name="lucideArrowLeft"></ng-icon>
+        Retour
+      </button>
+
+      <h1 class="profile-title">Mon Profil</h1>
+      <p class="profile-subtitle">Gérez vos informations personnelles</p>
+    </div>
+
+    <form class="profile-form" (ngSubmit)="onSubmit()">
+      @if (error()) {
+        <div class="error-message">
+          {{ error() }}
+        </div>
+      }
+
+      @if (success()) {
+        <div class="success-message">
+          {{ success() }}
+        </div>
+      }
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="firstName" class="form-label">Prénom</label>
+          <div class="input-with-icon">
+            <input
+              type="text"
+              id="firstName"
+              class="form-input"
+              [(ngModel)]="firstName"
+              name="firstName"
+              placeholder="Votre prénom"
+              required
+            />
+            <ng-icon name="lucideUser" class="input-icon"></ng-icon>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="lastName" class="form-label">Nom</label>
+          <div class="input-with-icon">
+            <input
+              type="text"
+              id="lastName"
+              class="form-input"
+              [(ngModel)]="lastName"
+              name="lastName"
+              placeholder="Votre nom"
+              required
+            />
+            <ng-icon name="lucideUser" class="input-icon"></ng-icon>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="email" class="form-label">Email</label>
+        <div class="input-with-icon">
+          <input
+            type="email"
+            id="email"
+            class="form-input"
+            [(ngModel)]="email"
+            name="email"
+            placeholder="votre@email.com"
+            required
+          />
+          <ng-icon name="lucideMail" class="input-icon"></ng-icon>
+        </div>
+      </div>
+
+      <div class="profile-info">
+        <h3>Informations du compte</h3>
+        <div class="info-item">
+          <span class="info-label">Membre depuis :</span>
+          <span class="info-value">{{ user()?.createdAt | date:'dd/MM/yyyy' }}</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">Statut :</span>
+          <span class="info-value status-active">Actif</span>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button
+          type="submit"
+          class="save-btn"
+          [disabled]="isLoading()"
+        >
+          @if (isLoading()) {
+            <span>Enregistrement...</span>
+          } @else {
+            <ng-icon name="lucideSave"></ng-icon>
+            <span>Enregistrer les modifications</span>
+          }
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

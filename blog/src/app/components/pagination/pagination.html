@@ -1,0 +1,29 @@
+@if (totalPages() > 1) {
+  <div class="pagination">
+    <button class="pagination-btn" [disabled]="currentPage() === 1" (click)="previousPage()">
+      Précédent
+    </button>
+
+    @for (page of getPages(); track $index) {
+      @if (page === -1) {
+        <span class="pagination-ellipsis">...</span>
+      } @else {
+        <button
+          class="pagination-btn"
+          [class.active]="page === currentPage()"
+          (click)="goToPage(page)"
+        >
+          {{ page }}
+        </button>
+      }
+    }
+
+    <button
+      class="pagination-btn"
+      [disabled]="currentPage() === totalPages()"
+      (click)="nextPage()"
+    >
+      Suivant
+    </button>
+  </div>
+}

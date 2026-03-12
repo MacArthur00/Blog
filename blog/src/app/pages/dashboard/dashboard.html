@@ -1,0 +1,178 @@
+<div class="dashboard-container">
+  <header class="dashboard-header">
+    <h1>Dashboard Administrateur</h1>
+    <p>Bienvenue, {{ currentUser()?.firstName }} {{ currentUser()?.lastName }}</p>
+  </header>
+
+  <nav class="dashboard-nav">
+    <button
+      class="nav-tab"
+      [class.active]="activeTab() === 'categories'"
+      (click)="setActiveTab('categories')">
+      Catégories
+    </button>
+    <button
+      class="nav-tab"
+      [class.active]="activeTab() === 'tags'"
+      (click)="setActiveTab('tags')">
+      Tags
+    </button>
+    <button
+      class="nav-tab"
+      [class.active]="activeTab() === 'posts'"
+      (click)="setActiveTab('posts')">
+      Articles
+    </button>
+    <button
+      class="nav-tab"
+      [class.active]="activeTab() === 'users'"
+      [class.active]="activeTab() === 'users'"
+      (click)="setActiveTab('users')">
+      Utilisateurs
+    </button>
+  </nav>
+
+  <main class="dashboard-content">
+    <!-- Categories Tab -->
+    <div *ngIf="activeTab() === 'categories'" class="tab-content">
+      <div class="tab-header">
+        <h2>Gestion des Catégories</h2>
+        <button class="btn btn-primary" (click)="addCategory()">Ajouter une catégorie</button>
+      </div>
+
+      <div class="table-container">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Nom</th>
+              <th>Créé le</th>
+              <th>Modifié le</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let category of filteredCategories">
+              <td>{{ category.id }}</td>
+              <td>{{ category.name }}</td>
+              <td>{{ category.createdAt | date:'short' }}</td>
+              <td>{{ category.updatedAt | date:'short' }}</td>
+              <td class="actions">
+                <button class="btn btn-secondary btn-sm" (click)="editCategory(category)">Modifier</button>
+                <button class="btn btn-danger btn-sm" (click)="deleteCategory(category.id)">Supprimer</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Tags Tab -->
+    <div *ngIf="activeTab() === 'tags'" class="tab-content">
+      <div class="tab-header">
+        <h2>Gestion des Tags</h2>
+        <button class="btn btn-primary" (click)="addTag()">Ajouter un tag</button>
+      </div>
+
+      <div class="table-container">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Nom</th>
+              <th>Article ID</th>
+              <th>Créé le</th>
+              <th>Modifié le</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let tag of filteredTags">
+              <td>{{ tag.id }}</td>
+              <td>{{ tag.name }}</td>
+              <td>{{ tag.id_post || '-' }}</td>
+              <td>{{ tag.createdAt | date:'short' }}</td>
+              <td>{{ tag.updatedAt | date:'short' }}</td>
+              <td class="actions">
+                <button class="btn btn-secondary btn-sm" (click)="editTag(tag)">Modifier</button>
+                <button class="btn btn-danger btn-sm" (click)="deleteTag(tag.id)">Supprimer</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Posts Tab -->
+    <div *ngIf="activeTab() === 'posts'" class="tab-content">
+      <div class="tab-header">
+        <h2>Gestion des Articles</h2>
+        <button class="btn btn-primary" (click)="addPost()">Ajouter un article</button>
+      </div>
+
+      <div class="table-container">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Titre</th>
+              <th>Slug</th>
+              <th>Tag ID</th>
+              <th>Dernière modif</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let post of filteredPosts">
+              <td>{{ post.id }}</td>
+              <td>{{ post.title }}</td>
+              <td>{{ post.slug }}</td>
+              <td>{{ post.id_tag || '-' }}</td>
+              <td>{{ post.date_update | date:'short' }}</td>
+              <td class="actions">
+                <button class="btn btn-secondary btn-sm" (click)="editPost(post)">Modifier</button>
+                <button class="btn btn-danger btn-sm" (click)="deletePost(post.id)">Supprimer</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Users Tab -->
+    <div *ngIf="activeTab() === 'users'" class="tab-content">
+      <div class="tab-header">
+        <h2>Gestion des Utilisateurs</h2>
+        <button class="btn btn-primary" (click)="addUser()">Ajouter un utilisateur</button>
+      </div>
+
+      <div class="table-container">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Prénom</th>
+              <th>Nom</th>
+              <th>Email</th>
+              <th>Créé le</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let user of users()">
+              <td>{{ user.id }}</td>
+              <td>{{ user.firstname }}</td>
+              <td>{{ user.lastname }}</td>
+              <td>{{ user.email }}</td>
+              <td>{{ user.createdAt | date:'short' }}</td>
+              <td class="actions">
+                <button class="btn btn-secondary btn-sm" (click)="editUser(user)">Modifier</button>
+                <button class="btn btn-danger btn-sm" (click)="deleteUser(user.id)">Supprimer</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+</div>

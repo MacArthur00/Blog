@@ -1,0 +1,24 @@
+<article class="card">
+  <div class="card__accent"></div>
+  <div class="card__body">
+    <div class="card__meta">
+      <span class="card__category">{{ article().category }}</span>
+      <span class="card__divider">·</span>
+      <div class="card__tags">
+        @for (tag of article().tags; track tag) {
+          <span class="card__tag">{{ tag }}</span>
+        }
+      </div>
+    </div>
+    <h2 class="card__title">{{ article().title }}</h2>
+    <p class="card__excerpt">
+      {{ article().excerpt }}
+    </p>
+    <div class="card__footer">
+      <button class="card__btn" [routerLink]="['/articles', article().slug]">
+        <span>Lire la suite</span>
+        <ng-icon name="lucideArrowRight"></ng-icon>
+      </button>
+    </div>
+  </div>
+</article>

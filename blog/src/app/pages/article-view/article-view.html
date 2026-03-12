@@ -1,0 +1,53 @@
+<div>
+  <div class="banner">
+    <div class="banner-content">
+      <h1 class="page-title">Articles</h1>
+      <p class="banner-description">Dernière mise à jour : 19 Mars 2026</p>
+    </div>
+  </div>
+  @if (article(); as article) {
+    <div class="article-view">
+      <div class="article-header">
+        <button class="back-button" (click)="goBack()">← Retour aux articles</button>
+
+        <div class="article-meta">
+          <span class="category-badge">{{ article.category }}</span>
+          <time class="article-date">{{ formatDate(article.date) }}</time>
+        </div>
+
+        <h1 class="article-title">{{ article.title }}</h1>
+
+        <p class="article-excerpt">{{ article.excerpt }}</p>
+      </div>
+
+      <div class="article-content">
+        <article>
+          @for (section of article.content; track $index) {
+            @if (section.type === 'heading') {
+              @if (section.level === 2) {
+                <h2>{{ section.text }}</h2>
+              } @else if (section.level === 3) {
+                <h3>{{ section.text }}</h3>
+              }
+            } @else if (section.type === 'paragraph') {
+              <p>{{ section.text }}</p>
+            }
+          }
+        </article>
+
+        <div class="article-tags">
+          <span class="tag-label">Tags :</span>
+          @for (tag of article.tags; track tag) {
+            <span class="tag">{{ tag }}</span>
+          }
+        </div>
+      </div>
+    </div>
+  } @else {
+    <div class="article-not-found">
+      <h2>Article non trouvé</h2>
+      <p>Désolé, l'article demandé n'existe pas.</p>
+      <button class="back-button" (click)="goBack()">Retour aux articles</button>
+    </div>
+  }
+</div>

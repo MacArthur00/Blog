@@ -1,0 +1,25 @@
+<div>
+  <div class="banner">
+    <div class="banner-content">
+      <h1 class="page-title">Articles</h1>
+      <p class="banner-description">Dernière mise à jour : 19 Mars 2026</p>
+    </div>
+  </div>
+  <div class="articles-listing">
+    <div class="article-header">
+      <h2 class="article-title">Bienvenue sur notre blog !</h2>
+      <p class="article-description">Découvrez nos derniers articles, conseils et astuces pour rester à jour avec les tendances du développement web et de la technologie.</p>
+    </div>
+    <div class="articles-grid">
+      @for (article of currentArticles(); track article.id) {
+        <app-article-card-preview [article]="article" />
+      }
+    </div>
+  
+    <app-pagination 
+      [currentPage]="currentPage()" 
+      [totalPages]="totalPages()"
+      (pageChanged)="onPageChange($event)"
+    />
+  </div>
+</div>

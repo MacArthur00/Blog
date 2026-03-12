@@ -1,0 +1,132 @@
+<div class="register-container">
+  <div class="register-card">
+    <div class="register-header">
+      <h1 class="register-title">Inscription</h1>
+      <p class="register-subtitle">Créez votre compte</p>
+    </div>
+
+    <form class="register-form" (ngSubmit)="onSubmit()">
+      @if (error()) {
+        <div class="error-message">
+          {{ error() }}
+        </div>
+      }
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="firstName" class="form-label">Prénom</label>
+          <div class="input-with-icon">
+            <input
+              type="text"
+              id="firstName"
+              class="form-input"
+              [(ngModel)]="firstName"
+              name="firstName"
+              placeholder="Votre prénom"
+              required
+            />
+            <ng-icon name="lucideUser" class="input-icon"></ng-icon>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="lastName" class="form-label">Nom</label>
+          <div class="input-with-icon">
+            <input
+              type="text"
+              id="lastName"
+              class="form-input"
+              [(ngModel)]="lastName"
+              name="lastName"
+              placeholder="Votre nom"
+              required
+            />
+            <ng-icon name="lucideUser" class="input-icon"></ng-icon>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="email" class="form-label">Email</label>
+        <div class="input-with-icon">
+          <input
+            type="email"
+            id="email"
+            class="form-input"
+            [(ngModel)]="email"
+            name="email"
+            placeholder="votre@email.com"
+            required
+          />
+          <ng-icon name="lucideMail" class="input-icon"></ng-icon>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="password" class="form-label">Mot de passe</label>
+        <div class="input-with-icon">
+          <input
+            [type]="showPassword() ? 'text' : 'password'"
+            id="password"
+            class="form-input"
+            [(ngModel)]="password"
+            name="password"
+            placeholder="Minimum 6 caractères"
+            required
+          />
+          <button
+            type="button"
+            class="password-toggle"
+            (click)="togglePasswordVisibility()"
+            aria-label="Afficher/masquer le mot de passe"
+          >
+            <ng-icon [name]="showPassword() ? 'lucideEyeOff' : 'lucideEye'" class="input-icon"></ng-icon>
+          </button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="confirmPassword" class="form-label">Confirmer le mot de passe</label>
+        <div class="input-with-icon">
+          <input
+            [type]="showConfirmPassword() ? 'text' : 'password'"
+            id="confirmPassword"
+            class="form-input"
+            [(ngModel)]="confirmPassword"
+            name="confirmPassword"
+            placeholder="Répétez votre mot de passe"
+            required
+          />
+          <button
+            type="button"
+            class="password-toggle"
+            (click)="toggleConfirmPasswordVisibility()"
+            aria-label="Afficher/masquer le mot de passe de confirmation"
+          >
+            <ng-icon [name]="showConfirmPassword() ? 'lucideEyeOff' : 'lucideEye'" class="input-icon"></ng-icon>
+          </button>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button
+          type="submit"
+          class="register-btn"
+          [disabled]="isLoading()"
+        >
+          @if (isLoading()) {
+            <span>Inscription...</span>
+          } @else {
+            <span>S'inscrire</span>
+          }
+        </button>
+      </div>
+    </form>
+
+    <div class="register-footer">
+      <p>Déjà un compte ?
+        <a routerLink="/login" class="login-link">Se connecter</a>
+      </p>
+    </div>
+  </div>
+</div>

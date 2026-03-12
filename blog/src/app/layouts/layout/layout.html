@@ -1,0 +1,36 @@
+<app-header></app-header>
+
+<main>
+  <router-outlet></router-outlet>
+</main>
+
+<footer>
+  <section class="newsletter">
+    <div class="newsletter-content">
+      <h2>Abonnez-vous à notre newsletter</h2>
+      <p>Recevez les derniers articles et mises à jour directement dans votre boîte mail.</p>
+      <form class="newsletter-form">
+        <input type="email" placeholder="Votre adresse email" required />
+        <button type="submit">S'abonner</button>
+      </form>
+    </div>
+  </section>
+
+  <div class="footer-content">
+    <div class="social-links">
+      <a href="https://instagram.com/" target="_blank" aria-label="Instagram">
+        <ng-icon name="lucideInstagram"></ng-icon>
+      </a>
+      <a href="https://web.facebook.com/macarthur.zanou" target="_blank" aria-label="Facebook">
+        <ng-icon name="lucideFacebook"></ng-icon>
+      </a>
+      <a href="https://linkedin.com/company/" target="_blank" aria-label="LinkedIn">
+        <ng-icon name="lucideLinkedin"></ng-icon>
+      </a>
+      <a href="https://github.com/MacArthur00" target="_blank" aria-label="GitHub">
+        <ng-icon name="lucideGithub"></ng-icon>
+      </a>
+    </div>
+    <p>&copy; 2026 Mon Blog. Tous droits réservés.</p>
+  </div>
+</footer>

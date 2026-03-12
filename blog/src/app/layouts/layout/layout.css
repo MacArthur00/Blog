@@ -1,0 +1,184 @@
+header {
+  background-color: var(--primary-color);
+  display: flex;
+  justify-content: center;
+}
+
+.navbar {
+  width: 1400px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  color: var(--white);
+}
+
+.nav-left {
+  display: flex;
+  gap: 2rem;
+  font-size: large;
+}
+
+.nav-link {
+  color: var(--white);
+  text-decoration: none;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.nav-link:hover {
+  color: var(--secondary-color);
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  position: relative;
+}
+
+.btn-login,
+.btn-settings,
+.dropdown p {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--secondary-color);
+  color: var(--white);
+  border: 1px solid transparent;
+  padding: 0.5rem 1rem;
+  border-radius: var(--border-radius);
+  cursor: pointer;
+}
+
+.dropdown {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  top: 150%;
+  right: 0;
+  background: var(--white);
+  color: var(--black);
+  border: 1px solid var(--border);
+  border-radius: var(--border-radius);
+  box-shadow: var(--box-shadow);
+  z-index: 10;
+  overflow: hidden;
+}
+
+.dropdown p {
+  padding: 1rem 2rem;
+  cursor: pointer;
+  background: var(--secondary-color);
+  color: var(--white);
+  border: unset;
+  border-radius: unset;
+}
+
+.btn-login:hover,
+.btn-settings:hover,
+.dropdown p:hover {
+  background: var(--primary-color);
+}
+
+.btn-login:hover,
+.btn-settings:hover {
+  border: 1px solid var(--accent-color);
+}
+
+main {
+  min-height: 52.5vh;
+}
+
+.newsletter {
+  padding: 4rem 2rem;
+  background: var(--primary-color);
+  color: var(--white);
+  text-align: center;
+}
+
+.newsletter-content {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.newsletter h2 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+.newsletter p {
+  font-size: 1.1rem;
+  margin-bottom: 2rem;
+  opacity: 0.9;
+}
+
+.newsletter-form {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  max-width: 700px;
+  margin: auto;
+}
+
+.newsletter-form input {
+  flex: 1;
+  min-width: 250px;
+  padding: 0.75rem;
+  border: none;
+  border-radius: var(--border-radius);
+  font-size: 1rem;
+}
+
+.newsletter-form button {
+  background: var(--secondary-color);
+  color: var(--white);
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--border-radius);
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.newsletter-form button:hover {
+  background: var(--secondary-color);
+}
+
+footer {
+  text-align: center;
+  padding: 1rem;
+  background: var(--primary-color);
+  color: var(--white);
+}
+
+.footer-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  justify-content: center;
+  align-items: center;
+}
+
+.social-links {
+  display: flex;
+  gap: 1rem;
+}
+
+.social-links a {
+  color: var(--white);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.social-links a:hover {
+  color: var(--accent-color);
+}
+
+.social-links ng-icon {
+  width: 1.5rem;
+  height: 1.5rem;
+}

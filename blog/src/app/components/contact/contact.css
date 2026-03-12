@@ -1,0 +1,14 @@
+.contact-item {
+  margin-left: 2rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-size: 1rem;
+  color: var(--text-dark);
+}
+
+.contact-icon {
+  width: 2rem;
+  height: 2rem;
+  color: var(--secondary-color);
+}
